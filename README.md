@@ -16,7 +16,8 @@ Bounty: https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d
 node main.ts
 ```
 
-Prints the full recipe to stdout and exits 0. No network, no files written,
+Prints the full recipe to stdout and exits 0, and writes the identical text
+to `entry.txt` in `MAKEFUN_OUTPUT_DIR` (default `/output`). No network,
 no dependencies.
 
 ## The recipe in brief

@@ -1,7 +1,12 @@
 // How to Make Madam Moiselle Perfume
 // A short DIY "inspired by" recipe for a bright floral-chypre eau de parfum.
 // Prints the full recipe (ingredients, proportions, steps, safety notes) to
-// stdout and exits 0. No network, no files, no side effects.
+// stdout and also writes the identical text to entry.txt in
+// MAKEFUN_OUTPUT_DIR (default /output), so the judged work is on disk.
+// No network, no dependencies.
+
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const BATCH_ML = 30;
 const CONCENTRATE_ML = 6;
@@ -88,7 +93,12 @@ function printRecipe() {
   out.push("");
   out.push("STORAGE: keep the finished bottle away from heat and direct sunlight, and");
   out.push("use it within 12 months — the citrus top notes are the first to fade.");
-  console.log(out.join("\n"));
+  const text = out.join("\n");
+  console.log(text);
+  // Write the exact stdout bytes to entry.txt for judging.
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), text + "\n");
 }
 
 printRecipe();
